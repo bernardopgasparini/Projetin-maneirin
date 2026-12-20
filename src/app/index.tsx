@@ -8,20 +8,35 @@ import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import Adicionarcarrinho from './logica';
+import { useState } from 'react';
 
-
+export const carrinho = []; // Array para armazenar os produtos no carrinho
+export const produtos = [{ id: 1, nome: 'Produto 1', categoria: 'Categoria 1', preco: 10 },
+  { id: 2, nome: 'Produto 2', categoria: 'Categoria 2', preco: 20 },
+  { id: 3, nome: 'Produto 3', categoria: 'Categoria 3', preco: 30 },];
 
 export default function HomeScreen() {
-  return ( //botes de produtos
-  <SafeAreaView style={styles.heroSection}>
-    <View>
-      <Button title="Produto 1" />
-      <Button title="Produto 2" />
-      <Button title="Produto 3" />
-    </View>
-  </SafeAreaView>
+   function Adicionarcarrinho(id: number) {
+  setCarrinho(atual => ({ ...atual, [id]: (atual[id] ?? 0) + 1 })); 
+}
+
+  const [carrinho, setCarrinho] = useState<Carrinho>({});
+       return (
+    <SafeAreaView style={styles.heroSection}>
+      <View>
+        {produtos.map(p => (
+          <Button
+            key={p.id}
+            title={p.nome}
+            onPress={() => Adicionarcarrinho(p.id)}
+          />
+        ))}
+      </View>
+    </SafeAreaView>
   );
 }
+
 
 const styles = StyleSheet.create({
   container: {
